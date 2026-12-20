@@ -1,8 +1,8 @@
 # Predicting Self-Reported Heart Disease from Health Survey Data
 
-Group project for BA810 (Supervised Machine Learning), Team 2.
+This is a group project I completed with three teammates for BA810 (Supervised Machine Learning) at Boston University.
 
-We used the CDC's 2025 Behavioral Risk Factor Surveillance System (BRFSS) to test how well survey answers can identify adults who report a past heart attack or coronary heart disease, and to look at which groups a model built on those answers tends to miss.
+My teammates and I used the CDC's 2025 Behavioral Risk Factor Surveillance System (BRFSS) to test how well survey answers can identify adults who report a past heart attack or coronary heart disease. We also looked at which groups a model built on those answers tends to miss.
 
 ## Data
 
@@ -75,8 +75,14 @@ pip install -r requirements.txt
 jupyter notebook heart_disease_prediction.ipynb
 ```
 
-## Team
+## My Role and Team
 
-Ahan Nair, Jason Pham, Melis Gurbuz, Sophia Lee
+I worked on this project with Ahan Nair, Jason Pham and Sophia Lee. We divided the analysis among the four of us, and each person reviewed another teammate's section.
 
-My work on this project covered the exploratory data analysis and figures, the demographic research question (RQ1) and the k-nearest neighbors model, along with peer review of the data preparation and logistic regression.
+I was responsible for:
+- Exploratory data analysis and figures
+- The demographic research question (RQ1), covering how reported heart disease varies by age, sex and race or ethnicity
+- The k-nearest neighbors model
+- Reviewing Sophia's data preparation and logistic regression
+
+My teammates handled data cleaning and preprocessing (Sophia), the cross-validation framework and tree-based models (Ahan), and model selection, cutoff selection and the subgroup error analysis (Jason).
