@@ -1,0 +1,10 @@
+# Data (download from CDC or via the notebook)
+*.csv
+*.xpt
+*.XPT
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.DS_Store

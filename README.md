@@ -1,0 +1,82 @@
+# Predicting Self-Reported Heart Disease from Health Survey Data
+
+Group project for BA810 (Supervised Machine Learning), Team 2.
+
+We used the CDC's 2025 Behavioral Risk Factor Surveillance System (BRFSS) to test how well survey answers can identify adults who report a past heart attack or coronary heart disease, and to look at which groups a model built on those answers tends to miss.
+
+## Data
+
+- **Source:** [CDC 2025 BRFSS](https://www.cdc.gov/brfss/annual_data/annual_2025.html), a national telephone survey of adults on health conditions, behaviors and access to care
+- **Size:** 356,158 respondents, 283 variables
+- **Target:** `_MICHD`, whether the respondent was ever told they had coronary heart disease or a myocardial infarction (about 9% positive)
+
+The raw file (about 340 MB as CSV) is not included in this repository. The notebook downloads it at runtime, and it is also available from the CDC page above in SAS XPT format.
+
+## Approach
+
+1. **Cleaning.** Removed the two diagnosis questions that leak the target (`CVDINFR4`, `CVDCRHD4`), interview metadata, sampling weights and duplicate encodings. Recoded "don't know" and "refused" answers as missing and applied the survey's skip-logic rules. Dropped columns with more than 70% missing values, using the training set only to set the cutoff. This left 49 predictors.
+2. **Split.** 80/20 stratified train-test split. The 70,429-respondent test set was used once, at the end.
+3. **Preprocessing.** A scikit-learn `ColumnTransformer` with median or most-frequent imputation, scaling for numeric fields and one-hot encoding for categorical fields, fitted inside each pipeline.
+4. **Feature selection.** Compared SelectKBest and L1-regularized logistic regression against the full feature set. Neither improved average precision, so all 49 predictors were kept.
+5. **Model comparison.** Logistic regression, k-nearest neighbors, decision tree, random forest and gradient boosting, each tuned with nested cross-validation (5 outer folds, 3 inner folds). Balanced class weights were tested where supported. A logistic regression on age and sex alone served as a benchmark.
+6. **Evaluation.** Average precision (AP) was the primary metric because of the class imbalance, with ROC AUC as a secondary metric. The classification cutoff was chosen from out-of-fold training predictions and then fixed for the test set.
+
+## Results
+
+Mean validation AP across the five outer folds:
+
+| Model | AP |
+| :--- | ---: |
+| Gradient boosting | 0.3848 |
+| Logistic regression | 0.3819 |
+| Random forest | 0.3686 |
+| Decision tree | 0.3390 |
+| K-nearest neighbors | 0.3286 |
+| Age and sex only | 0.2058 |
+| Constant score (baseline) | 0.0900 |
+
+Gradient boosting was selected. On the held-out test set, with the cutoff fixed at 0.2046:
+
+| Metric | Value |
+| :--- | ---: |
+| Average precision | 0.3829 |
+| ROC AUC | 0.8581 |
+| Recall | 54.5% (3,454 of 6,337 cases) |
+| Precision | 34.7% (3,454 of 9,944 flagged) |
+
+**Main findings**
+
+- Using the full set of survey answers mattered more than the choice of model. Moving from age and sex to all 49 predictors raised AP by about 0.18, while the gap between the two best models was under 0.01.
+- Among socioeconomic questions, education and employment together added the most (+0.0075 AP after income). The question on difficulty affording care added nothing once those were known.
+- Errors were uneven by age. The model missed 81% of reported cases among adults aged 18 to 44, compared with 40% among adults 65 and older.
+
+## Limitations
+
+- The outcome is a self-reported past diagnosis, so the model describes reported history and is not a forecast of future risk.
+- Survey weights were not applied to modeling, so results describe the sample rather than the US adult population.
+- Imputation and the removal of sparse columns may hide information, particularly from optional state modules.
+
+## Repository Structure
+
+```
+├── heart_disease_prediction.ipynb   # Full analysis: cleaning, EDA, modeling, evaluation
+├── presentation/
+│   └── BA810_Heart_Disease_Team2.pptx
+├── requirements.txt
+└── README.md
+```
+
+## Running the Notebook
+
+The notebook was developed in Google Colab. To run it locally, install the dependencies and remove or replace the `google.colab` import:
+
+```
+pip install -r requirements.txt
+jupyter notebook heart_disease_prediction.ipynb
+```
+
+## Team
+
+Ahan Nair, Jason Pham, Melis Gurbuz, Sophia Lee
+
+My work on this project covered the exploratory data analysis and figures, the demographic research question (RQ1) and the k-nearest neighbors model, along with peer review of the data preparation and logistic regression.
