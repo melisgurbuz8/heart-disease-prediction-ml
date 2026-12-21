@@ -1,6 +1,6 @@
 # Predicting Self-Reported Heart Disease from Health Survey Data
 
-> **The problem:** heart disease causes about one in five deaths in the US, and prevention programs need to know which groups to reach first. We tested how well answers to a routine health survey can identify adults who report heart disease, and which groups such a model misses.
+**The problem:** heart disease causes about one in five deaths in the US, and prevention programs need to know which groups to reach first. We tested how well answers to a routine health survey can identify adults who report heart disease, and which groups such a model misses.
 
 **Tech:** Python · scikit-learn · pandas · matplotlib · seaborn · Google Colab
 
