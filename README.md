@@ -84,7 +84,7 @@ In plain terms: the model flagged about 9,900 people. About one in three of them
 
 ## Running the Notebook
 
-The notebook was developed in Google Colab. It also runs locally (the Colab-only import is skipped outside Colab):
+The notebook was developed in Google Colab and also runs locally. It downloads the dataset when it starts. The saved outputs are from the team's final run, so the numbers above can be checked directly in the notebook.
 
 ```
 pip install -r requirements.txt
