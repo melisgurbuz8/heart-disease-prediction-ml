@@ -4,6 +4,10 @@ This is a group project I completed with three teammates for BA810 (Supervised M
 
 My teammates and I used the CDC's 2025 Behavioral Risk Factor Surveillance System (BRFSS) to test how well survey answers can identify adults who report a past heart attack or coronary heart disease. We also looked at which groups a model built on those answers tends to miss.
 
+**My role:** I led the exploratory data analysis and the demographic research question, and built the k-nearest neighbors model. [More below](#my-role-and-team).
+
+Slides: [presentation (PDF)](presentation/BA810_Heart_Disease_Team2.pdf)
+
 ## Data
 
 - **Source:** [CDC 2025 BRFSS](https://www.cdc.gov/brfss/annual_data/annual_2025.html), a national telephone survey of adults on health conditions, behaviors and access to care
@@ -35,6 +39,8 @@ Mean validation AP across the five outer folds:
 | Age and sex only | 0.2058 |
 | Constant score (baseline) | 0.0900 |
 
+![Average precision by model](images/model_comparison.png)
+
 Gradient boosting was selected. On the held-out test set, with the cutoff fixed at 0.2046:
 
 | Metric | Value |
@@ -50,6 +56,8 @@ Gradient boosting was selected. On the held-out test set, with the cutoff fixed 
 - Among socioeconomic questions, education and employment together added the most (+0.0075 AP after income). The question on difficulty affording care added nothing once those were known.
 - Errors were uneven by age. The model missed 81% of reported cases among adults aged 18 to 44, compared with 40% among adults 65 and older.
 
+![Missed cases and false alarms by age group](images/errors_by_age.png)
+
 ## Limitations
 
 - The outcome is a self-reported past diagnosis, so the model describes reported history and is not a forecast of future risk.
@@ -60,7 +68,9 @@ Gradient boosting was selected. On the held-out test set, with the cutoff fixed 
 
 ```
 ├── heart_disease_prediction.ipynb   # Full analysis: cleaning, EDA, modeling, evaluation
+├── images/                          # README charts
 ├── presentation/
+│   ├── BA810_Heart_Disease_Team2.pdf
 │   └── BA810_Heart_Disease_Team2.pptx
 ├── requirements.txt
 └── README.md
@@ -68,7 +78,7 @@ Gradient boosting was selected. On the held-out test set, with the cutoff fixed 
 
 ## Running the Notebook
 
-The notebook was developed in Google Colab. To run it locally, install the dependencies and remove or replace the `google.colab` import:
+The notebook was developed in Google Colab. It also runs locally (the Colab-only import is skipped outside Colab):
 
 ```
 pip install -r requirements.txt
