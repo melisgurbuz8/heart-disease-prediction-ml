@@ -1,8 +1,10 @@
 # Predicting Self-Reported Heart Disease from Health Survey Data
 
-This is a group project I completed with three teammates for BA810 (Supervised Machine Learning) at Boston University.
+> **The problem:** heart disease causes about one in five deaths in the US, and prevention programs need to know which groups to reach first. We tested how well answers to a routine health survey can identify adults who report heart disease, and which groups such a model misses.
 
-My teammates and I used the CDC's 2025 Behavioral Risk Factor Surveillance System (BRFSS) to test how well survey answers can identify adults who report a past heart attack or coronary heart disease. We also looked at which groups a model built on those answers tends to miss.
+**Tech:** Python · scikit-learn · pandas · matplotlib · seaborn · Google Colab
+
+This is a group project I completed with three teammates for BA810 (Supervised Machine Learning) at Boston University. My teammates and I used the CDC's 2025 Behavioral Risk Factor Surveillance System (BRFSS), a national phone survey of 356,158 adults.
 
 **My role:** I led the exploratory data analysis and the demographic research question, and built the k-nearest neighbors model. [More below](#my-role-and-team).
 
@@ -31,29 +33,33 @@ Mean validation AP across the five outer folds:
 
 | Model | AP |
 | :--- | ---: |
-| Gradient boosting | 0.3848 |
-| Logistic regression | 0.3819 |
-| Random forest | 0.3686 |
-| Decision tree | 0.3390 |
-| K-nearest neighbors | 0.3286 |
-| Age and sex only | 0.2058 |
-| Constant score (baseline) | 0.0900 |
+| Gradient boosting | 0.38 |
+| Logistic regression | 0.38 |
+| Random forest | 0.37 |
+| Decision tree | 0.34 |
+| K-nearest neighbors | 0.33 |
+| Age and sex only | 0.21 |
+| Constant score (baseline) | 0.09 |
+
+Average precision measures how well a model puts real cases at the top of its list. Guessing scores 0.09, and age and sex alone score 0.21.
 
 ![Average precision by model](images/model_comparison.png)
 
-Gradient boosting was selected. On the held-out test set, with the cutoff fixed at 0.2046:
+Gradient boosting was selected; it was slightly ahead of logistic regression before rounding. On the held-out test set, with the cutoff fixed at about 0.20:
 
 | Metric | Value |
 | :--- | ---: |
-| Average precision | 0.3829 |
-| ROC AUC | 0.8581 |
+| Average precision | 0.38 |
+| ROC AUC | 0.86 |
 | Recall | 54.5% (3,454 of 6,337 cases) |
 | Precision | 34.7% (3,454 of 9,944 flagged) |
+
+In plain terms: the model flagged about 9,900 people. About one in three of them had reported heart disease, and together they included 55% of all cases.
 
 **Main findings**
 
 - Using the full set of survey answers mattered more than the choice of model. Moving from age and sex to all 49 predictors raised AP by about 0.18, while the gap between the two best models was under 0.01.
-- Among socioeconomic questions, education and employment together added the most (+0.0075 AP after income). The question on difficulty affording care added nothing once those were known.
+- Among socioeconomic questions, education and employment together added the most, though the gain was small (under 0.01 AP after income). The question on difficulty affording care added nothing once those were known.
 - Errors were uneven by age. The model missed 81% of reported cases among adults aged 18 to 44, compared with 40% among adults 65 and older.
 
 ![Missed cases and false alarms by age group](images/errors_by_age.png)
